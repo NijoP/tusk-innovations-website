@@ -46,6 +46,13 @@ const nextConfig: NextConfig = {
   // Old URLs keep their search equity.
   async redirects() {
     return [
+      // Canonical host: the bare domain always redirects to www.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'tuskinnovations.in' }],
+        destination: 'https://www.tuskinnovations.in/:path*',
+        permanent: true,
+      },
       { source: '/services', destination: '/#practices', permanent: true },
       { source: '/services/electronics-pcb', destination: '/hardware', permanent: true },
       { source: '/services/product-development', destination: '/hardware', permanent: true },
