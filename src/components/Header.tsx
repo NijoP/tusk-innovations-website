@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { COMPANY, NAV } from '@/lib/site';
 import { Mark } from './Mark';
+import { ScrollProgress } from './Motion';
 
 export function Header() {
   const pathname = usePathname();
@@ -76,6 +77,7 @@ export function Header() {
             {open ? 'Close' : 'Menu'}
           </button>
         </div>
+        <ScrollProgress />
       </header>
 
       <div id="site-menu" className="menu" data-open={open} inert={!open}>

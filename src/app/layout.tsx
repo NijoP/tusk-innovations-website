@@ -3,7 +3,9 @@ import { Archivo, Martian_Mono } from 'next/font/google';
 import { JsonLd } from '@/components/Blocks';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { SmoothScroll } from '@/components/Motion';
 import { COMPANY, SITE_URL } from '@/lib/site';
+import 'lenis/dist/lenis.css';
 import './globals.css';
 
 // Two self-hosted variable fonts. Archivo's width axis supplies the display voice.
@@ -41,7 +43,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#f1ecdf',
+  themeColor: '#0b0b0b',
 };
 
 const organization = {
@@ -92,6 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${sans.variable} ${mono.variable}`}>
       <body>
+        <SmoothScroll />
         <a href="#main" className="skip">
           Skip to content
         </a>

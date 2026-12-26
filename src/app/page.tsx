@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { AgentFloor } from '@/components/AgentFloor';
 import { CtaBand, Faq, JsonLd, Stackup } from '@/components/Blocks';
-import { HeroTracks } from '@/components/HeroTracks';
+import { WordReveal } from '@/components/Motion';
 import { EAK_CAPABILITIES, FAQS, TENETS } from '@/lib/site';
 
 const count = (s: string) => EAK_CAPABILITIES.filter((c) => c.status === s).length;
@@ -35,9 +35,13 @@ export default function HomePage() {
           </div>
 
           <h1 className="display">
-            <span>Boards that boot.</span>
             <span>
-              Agents that <em>close.</em>
+              <span className="ln">Boards that boot.</span>
+            </span>
+            <span>
+              <span className="ln">
+                Agents that <em>close.</em>
+              </span>
             </span>
           </h1>
 
@@ -57,13 +61,31 @@ export default function HomePage() {
             </div>
           </div>
 
-          <figure>
-            <HeroTracks />
-            <figcaption className="board-cap mono">
-              <span>Fig. 1 — Two practices, one discipline.</span>
-              <span>A person approves what matters</span>
-            </figcaption>
-          </figure>
+          <ul className="hero-index">
+            <li>
+              <Link href="/hardware">
+                <span className="mono">01</span>
+                <b>Hardware engineering</b>
+                <span className="muted">Schematics · PCB layout · Firmware · Bring-up</span>
+                <span className="arr" aria-hidden="true">→</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/ai-agents">
+                <span className="mono">02</span>
+                <b>Autonomous AI systems</b>
+                <span className="muted">Multi-agent teams · Human approval · Any industry</span>
+                <span className="arr" aria-hidden="true">→</span>
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- Statement ---------- */}
+      <section className="sec sec--rule">
+        <div className="wrap">
+          <WordReveal text="We engineer hardware that has to survive the real world, and autonomous AI systems that have to act without supervision. Both get the same discipline: every step verified, and a person approving what matters." />
         </div>
       </section>
 
@@ -210,13 +232,13 @@ export default function HomePage() {
         <div className="wrap">
           <div className="sec-head">
             <span className="tag">TP3 / How hardware moves</span>
-            <h2 className="h2">Six layers, concept to delivery.</h2>
+            <h2 className="h2">Six stages, concept to delivery.</h2>
             <p className="muted">
-              Our process, drawn the way we would draw a board stackup. Come in at any layer — with an idea, a half-finished
-              design or a full specification.
+              Every hardware project moves through the same six stages. Come in at any of them — with an idea, a
+              half-finished design or a full specification.
             </p>
           </div>
-          <div className="rv">
+          <div>
             <Stackup />
           </div>
         </div>

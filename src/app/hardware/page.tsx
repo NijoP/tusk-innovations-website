@@ -126,14 +126,14 @@ export default function HardwarePage() {
       <section className="sec sec--paper">
         <div className="wrap">
           <div className="sec-head rv">
-            <span className="tag">L1–L6 / Process</span>
+            <span className="tag">01–06 / Process</span>
             <h2 className="h2">How a project moves</h2>
             <p className="lede muted">
-              We draw our process as a six-layer board. Each stage is a layer with its own outputs, and each one connects
-              to the next. Open a layer to see what it produces.
+              Six stages, each with its own outputs, and each one feeding the next. Scroll through to see what every
+              stage produces.
             </p>
           </div>
-          <div className="rv">
+          <div>
             <Stackup />
           </div>
         </div>
