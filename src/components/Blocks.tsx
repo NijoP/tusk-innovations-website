@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { CREDENTIALS, FAQS, STACKUP } from '@/lib/site';
+import { LayerStack3D } from './Scenes';
 
 /** Renders JSON-LD safely: "<" is escaped so content can never close the script tag. */
 export function JsonLd({ data }: { data: object }) {
@@ -72,6 +73,8 @@ export function CtaBand({
 /** The delivery process drawn as a six-layer board stackup. Pure HTML: no JS needed. */
 export function Stackup() {
   return (
+    <div className="stack-wrap">
+    <LayerStack3D />
     <div className="stack">
       {STACKUP.map((l, i) => (
         <details key={l.layer} name="stackup" open={i === 0}>
@@ -96,6 +99,7 @@ export function Stackup() {
           </div>
         </details>
       ))}
+    </div>
     </div>
   );
 }

@@ -1,11 +1,17 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { AgentFloor } from '@/components/AgentFloor';
 import { CtaBand, Faq, JsonLd, Stackup } from '@/components/Blocks';
-import { HeroBoard } from '@/components/HeroBoard';
+import { HeroTracks } from '@/components/HeroTracks';
 import { EAK_CAPABILITIES, FAQS, TENETS } from '@/lib/site';
 
 const count = (s: string) => EAK_CAPABILITIES.filter((c) => c.status === s).length;
+
+/** A cross-section of the matrix: what works, what is partial, what is planned. */
+const EAK_SAMPLE = [
+  ...EAK_CAPABILITIES.filter((c) => c.status === 'Implemented').slice(0, 4),
+  ...EAK_CAPABILITIES.filter((c) => c.status === 'Partial').slice(0, 1),
+  ...EAK_CAPABILITIES.filter((c) => c.status === 'Planned').slice(0, 1),
+];
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -25,7 +31,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="hero-meta">
             <span className="tag">Tusk Innovations Global Pvt. Ltd.</span>
-            <span className="tag tag--bare">Thiruvananthapuram, India · Sheet 1 of 6</span>
+            <span className="tag tag--bare">Thiruvananthapuram, India · Sheet 1 of 5</span>
           </div>
 
           <h1 className="display">
@@ -37,8 +43,9 @@ export default function HomePage() {
 
           <div className="hero-row">
             <p className="lede lede--wide">
-              We design electronics and embedded systems, and we deploy teams of AI agents that run sales and operations for
-              growing businesses. Both are engineered the same way: every step checked, nothing guessed.
+              Tusk is a deep-tech company. We engineer electronics and embedded systems, and we build autonomous multi-agent
+              AI systems that run sales and operations for businesses in any industry. Both are built the same way: every
+              step checked, nothing guessed.
             </p>
             <div className="cta-row">
               <Link href="/contact" className="btn">
@@ -51,12 +58,10 @@ export default function HomePage() {
           </div>
 
           <figure>
-            <div className="board">
-              <HeroBoard />
-            </div>
+            <HeroTracks />
             <figcaption className="board-cap mono">
-              <span>Fig. 1 — One board, two practices: hardware on the left, an agent team on the right.</span>
-              <span>Not to scale</span>
+              <span>Fig. 1 — Two practices, one discipline.</span>
+              <span>A person approves what matters</span>
             </figcaption>
           </figure>
         </div>
@@ -105,8 +110,8 @@ export default function HomePage() {
             <span className="tag">TP1 / What we do</span>
             <h2 className="h2">Two practices. One way of working.</h2>
             <p className="muted">
-              A circuit either passes its rule checks or it doesn’t. We hold software agents to the same standard: narrow
-              jobs, hard limits, and a person in the loop where it matters.
+              Serious hardware engineering and scalable autonomous AI, under one roof. A circuit either passes its rule
+              checks or it doesn’t; we hold software agents to the same standard.
             </p>
           </div>
 
@@ -153,23 +158,24 @@ export default function HomePage() {
                   02
                 </span>
               </div>
-              <h3 className="h2">AI agents for sales &amp; operations</h3>
+              <h3 className="h2">Autonomous AI agents for sales &amp; operations</h3>
               <p className="muted">
-                Automation for businesses that are growing faster than their team. For an online clothing brand, that is a
-                handful of agents answering enquiries, recovering carts, syncing stock and booking couriers.
+                Autonomous multi-agent systems for businesses growing faster than their team — retail, furniture, automotive,
+                logistics, services. A handful of agents answer enquiries, follow up quotes, keep stock in step and
+                schedule the work.
               </p>
               <ul className="pins">
                 <li>
                   <span>01</span>
-                  <span>Enquiries on WhatsApp, Instagram &amp; store chat</span>
+                  <span>Enquiries answered on every channel</span>
                 </li>
                 <li>
                   <span>02</span>
-                  <span>Cart recovery &amp; repeat-buyer follow-up</span>
+                  <span>Quotes, follow-up &amp; repeat business</span>
                 </li>
                 <li>
                   <span>03</span>
-                  <span>Stock sync, dispatch &amp; returns</span>
+                  <span>Stock, scheduling, delivery &amp; support</span>
                 </li>
                 <li>
                   <span>04</span>
@@ -189,10 +195,10 @@ export default function HomePage() {
         <div className="wrap">
           <div className="sec-head">
             <span className="tag">TP2 / Agents at work</span>
-            <h2 className="h2">A shift at an online clothing brand.</h2>
+            <h2 className="h2">One team of agents. Any business.</h2>
             <p className="muted">
-              Pick a situation and watch the team handle it. When a step needs a decision only the owner should make, the
-              agents stop and wait — try it.
+              Four situations from four kinds of business. Pick one and watch the team handle it. When a step needs a decision
+              only the owner should make, the agents stop and wait — try it.
             </p>
           </div>
           <AgentFloor />
@@ -241,22 +247,19 @@ export default function HomePage() {
               </div>
             </dl>
             <Link href="/electronics-agent-kit" className="link">
-              Capability matrix &amp; roadmap <span className="arr" aria-hidden="true">→</span>
+              Capability matrix <span className="arr" aria-hidden="true">→</span>
             </Link>
           </div>
-          <figure className="shot rv">
-            <div className="shot-bar mono">
-              <i aria-hidden="true" />
-              EAK prototype — 4-layer demo board
-            </div>
-            <Image
-              src="/assets/eak/pcb/eak-pcb-4layers.png"
-              alt="Screenshot of the Electronics Agent Kit prototype showing a schematic editor beside a four-layer PCB view, with a command log underneath."
-              width={1400}
-              height={900}
-              sizes="(min-width: 62rem) 56vw, 100vw"
-            />
-          </figure>
+          <ul className="statuslist rv" aria-label="A sample of EAK capabilities and their status">
+            {EAK_SAMPLE.map((c) => (
+              <li key={c.name}>
+                <span>{c.name}</span>
+                <span className="st" data-s={c.status}>
+                  {c.status}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -86,7 +86,7 @@ export default function HardwarePage() {
 
       <PageHead
         refTag="U1 / Hardware"
-        sheet="Sheet 2 of 6"
+        sheet="Sheet 2 of 5"
         title="Deep-tech hardware, from schematic to tested board."
         aside={
           <div className="cta-row">

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { CtaBand, JsonLd, PageHead } from '@/components/Blocks';
-import { COMPANY, EAK_CAPABILITIES, EAK_ROADMAP, EAK_STACK, SITE_URL, type CapabilityStatus } from '@/lib/site';
+import { COMPANY, EAK_CAPABILITIES, EAK_STACK, SITE_URL, type CapabilityStatus } from '@/lib/site';
 
 const PAGE_URL = `${SITE_URL}/electronics-agent-kit`;
 
@@ -61,18 +60,6 @@ const software = {
   publisher: { '@type': 'Organization', name: COMPANY.name, legalName: COMPANY.legalName, url: SITE_URL },
 };
 
-function Shot({ src, alt, caption, sizes }: { src: string; alt: string; caption: string; sizes: string }) {
-  return (
-    <figure className="shot">
-      <figcaption className="shot-bar">
-        <i aria-hidden="true" style={{ flex: 'none' }} />
-        <span className="mono">{caption}</span>
-      </figcaption>
-      <Image src={src} alt={alt} width={1400} height={900} sizes={sizes} />
-    </figure>
-  );
-}
-
 export default function ElectronicsAgentKitPage() {
   return (
     <>
@@ -81,7 +68,7 @@ export default function ElectronicsAgentKitPage() {
 
       <PageHead
         refTag="U3 / Electronics Agent Kit"
-        sheet="Sheet 4 of 6"
+        sheet="Sheet 4 of 5"
         title="Intent in. Manufactured board out."
         aside={
           <div className="cta-row">
@@ -102,46 +89,12 @@ export default function ElectronicsAgentKitPage() {
 
       <section className="sec sec--rule">
         <div className="wrap">
-          <div className="note" style={{ marginBottom: 'clamp(2.5rem, 5vw, 4.5rem)' }}>
+          <div className="note">
             <h2 className="h3">EAK is a working prototype</h2>
             <p>
               Schematic editing, live agent sync and ERC/DRC are functional. Automated routing and simulation are in
               active development. It is not a finished product, and its output needs an engineer’s review.
             </p>
-          </div>
-
-          <div className="sec-head rv">
-            <span className="tag">DS1 / Screenshots</span>
-            <h2 className="h2">The prototype, as it is</h2>
-            <p className="lede muted">
-              These are real screenshots of a deliberately simple demo: two resistors, wired together. No AI model was
-              connected when they were taken.
-            </p>
-          </div>
-
-          <div style={{ display: 'grid', gap: '1rem' }}>
-            <div className="rv">
-              <Shot
-                src="/assets/eak/workspace/eak-main-workspace.png"
-                alt="EAK workspace with a project list on the left, a two-resistor schematic beside a close-up of the matching PCB footprints, and an assistant panel on the right."
-                caption="EAK prototype — schematic and PCB views of a two-resistor demo board"
-                sizes="(min-width: 90rem) 82rem, 94vw"
-              />
-            </div>
-            <div className="split rv">
-              <Shot
-                src="/assets/eak/schematic/eak-schematic-editor.png"
-                alt="EAK schematic editor showing resistors R1 and R2, both 10k, joined by two wires. The PCB view beside it is still empty."
-                caption="EAK prototype — schematic editor, before PCB sync"
-                sizes="(min-width: 90rem) 41rem, (min-width: 60rem) 47vw, 94vw"
-              />
-              <Shot
-                src="/assets/eak/pcb/eak-pcb-4layers.png"
-                alt="EAK PCB view set to four copper layers, showing a rectangular board outline with two small resistor footprints placed near its centre and no routed tracks."
-                caption="EAK prototype — four-layer setting, demo board not yet routed"
-                sizes="(min-width: 90rem) 41rem, (min-width: 60rem) 47vw, 94vw"
-              />
-            </div>
           </div>
         </div>
       </section>
@@ -233,36 +186,6 @@ export default function ElectronicsAgentKitPage() {
               replaced without changing the core.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="wrap">
-          <div className="sec-head rv">
-            <span className="tag">G0–G8 / Roadmap</span>
-            <h2 className="h2">The route to a public v1</h2>
-            <p className="lede muted">
-              Work is split into gates, each with a milestone. Several are active at once, and planned gates have not been
-              started.
-            </p>
-          </div>
-          <ol className="gates">
-            {EAK_ROADMAP.map((g) => (
-              <li key={g.gate} data-s={g.status}>
-                <span className="g">
-                  <span className="sr-only">Gate </span>
-                  {g.gate}
-                </span>
-                <b>{g.title}</b>
-                <div className="row">
-                  <span>{g.milestone}</span>
-                  <span className="st" data-s={g.status}>
-                    {g.status}
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 

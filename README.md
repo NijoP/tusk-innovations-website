@@ -20,8 +20,7 @@ src/
     page.tsx                    Home
     hardware/                   Hardware design & embedded engineering
     ai-agents/                  AI automation for sales & operations
-    electronics-agent-kit/      EAK: status matrix, architecture, roadmap
-    insights/                   Articles
+    electronics-agent-kit/      EAK: concept, status matrix, architecture
     about/ contact/ privacy/
     api/enquiry/route.ts        Node endpoint: validates and delivers enquiries
     globals.css                 Design system

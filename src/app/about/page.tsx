@@ -43,7 +43,7 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbs} />
       <JsonLd data={aboutPage} />
 
-      <PageHead refTag="U5 / Company" sheet="Sheet 6 of 6" title="An independent engineering company.">
+      <PageHead refTag="U4 / Company" sheet="Sheet 5 of 5" title="An independent engineering company.">
         <p>
           Tusk Innovations is the public brand of {COMPANY.legalName}. We are an independent AI and electronics
           engineering company, headquartered in Thiruvananthapuram, Kerala, India.

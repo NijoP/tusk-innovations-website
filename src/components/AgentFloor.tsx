@@ -97,7 +97,10 @@ export function AgentFloor() {
 
         <div className="log">
           <div className="log-head">
-            <h3>{scenario.title}</h3>
+            <div>
+              <span className="mono sector">Example · {scenario.sector}</span>
+              <h3>{scenario.title}</h3>
+            </div>
             <button type="button" onClick={() => select(idx)} aria-label="Replay this scenario">
               ↻ Replay
             </button>

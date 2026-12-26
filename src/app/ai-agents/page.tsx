@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AgentFloor } from '@/components/AgentFloor';
+import { AgentOrbit3D } from '@/components/Scenes';
 import { CtaBand, Faq, JsonLd, PageHead } from '@/components/Blocks';
 import { AGENTS, AGENT_PRINCIPLES, AGENT_SERVICES, COMPANY, SITE_URL } from '@/lib/site';
 
@@ -39,7 +40,7 @@ const STEPS = [
 const AI_FAQS = [
   {
     q: 'Do we have to change the tools we use?',
-    a: 'Usually not. We connect agents to the storefront, messaging, courier and payment accounts you already have, where those services allow it. If one of them cannot be connected, we tell you before we build around it.',
+    a: 'Usually not. We connect agents to the website, messaging, CRM, stock and accounting systems you already have, where those services allow it. If one of them cannot be connected, we tell you before we build around it.',
   },
   {
     q: 'What happens when an agent gets something wrong?',
@@ -91,10 +92,11 @@ export default function AiAgentsPage() {
 
       <PageHead
         refTag="U2 / AI agents"
-        sheet="Sheet 3 of 6"
+        sheet="Sheet 3 of 5"
         title="A team of AI agents for your growing business."
         aside={
-          <div className="cta-row">
+          <div className="stack-gap" style={{ justifyItems: 'center' }}>
+            <AgentOrbit3D />
             <Link href="/contact" className="btn">
               Start a project <span className="arr" aria-hidden="true">→</span>
             </Link>
@@ -102,8 +104,9 @@ export default function AiAgentsPage() {
         }
       >
         <p>
-          We build AI agents that take on routine sales and operations work. Picture an online clothing brand: one agent
-          answers size questions, another watches stock, another books the courier. You approve what matters.
+          We build autonomous multi-agent systems that take on routine sales and operations work — for retail, furniture,
+          automotive, logistics, services, or whatever you run. One agent answers enquiries, another follows up quotes,
+          another schedules the work. You approve what matters.
         </p>
       </PageHead>
 
@@ -113,7 +116,7 @@ export default function AiAgentsPage() {
             <span className="tag">A1–A6 / The team</span>
             <h2 className="h2">One narrow job each</h2>
             <p className="lede muted">
-              This is how we would staff an online clothing brand. Your business may need two of these, or a different set.
+              A typical team. The roles are the same in most businesses; yours may need two of these, or a different set.
             </p>
           </div>
           <div className="grid-3 rv">
@@ -134,7 +137,7 @@ export default function AiAgentsPage() {
             <span className="tag">TP1 / Agent floor</span>
             <h2 className="h2">Watch a team work a shift</h2>
             <p className="lede muted">
-              An illustrative scenario for a clothing brand, not client data. When a step needs a person, the team pauses
+              Four illustrative examples from four kinds of business, not client data. When a step needs a person, the team pauses
               until you approve it.
             </p>
           </div>

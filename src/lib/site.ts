@@ -28,8 +28,7 @@ export const NAV = [
   { href: '/hardware', label: 'Hardware', ref: 'U1' },
   { href: '/ai-agents', label: 'AI Agents', ref: 'U2' },
   { href: '/electronics-agent-kit', label: 'EAK', ref: 'U3' },
-  { href: '/insights', label: 'Insights', ref: 'U4' },
-  { href: '/about', label: 'Company', ref: 'U5' },
+  { href: '/about', label: 'Company', ref: 'U4' },
 ] as const;
 
 /* ------------------------------------------------------------------ */
@@ -209,12 +208,12 @@ export const STACKUP = [
 /* ------------------------------------------------------------------ */
 
 export const AGENTS = [
-  { id: 'enquiry', ref: 'A1', name: 'Enquiry agent', job: 'Answers size, stock and delivery questions on WhatsApp, Instagram and the store chat.' },
-  { id: 'sales', ref: 'A2', name: 'Sales agent', job: 'Follows up abandoned carts and repeat buyers, and hands warm leads to a person.' },
-  { id: 'stock', ref: 'A3', name: 'Stock agent', job: 'Keeps inventory in step across channels and flags what to reorder.' },
-  { id: 'dispatch', ref: 'A4', name: 'Dispatch agent', job: 'Books couriers, sends tracking updates and confirms cash-on-delivery orders.' },
-  { id: 'returns', ref: 'A5', name: 'Returns agent', job: 'Triages exchange and return requests against your policy.' },
-  { id: 'books', ref: 'A6', name: 'Books agent', job: 'Reconciles payments with orders and writes the daily numbers.' },
+  { id: 'enquiry', ref: 'A1', name: 'Enquiry agent', job: 'Answers questions on price, availability and timing across chat, email and messaging.' },
+  { id: 'sales', ref: 'A2', name: 'Sales agent', job: 'Qualifies leads, prepares quotes and follows up until there is a yes or a no.' },
+  { id: 'inventory', ref: 'A3', name: 'Inventory agent', job: 'Keeps stock, parts and capacity in step across your systems, and flags shortfalls.' },
+  { id: 'fulfilment', ref: 'A4', name: 'Fulfilment agent', job: 'Schedules deliveries, jobs and bookings, and keeps the customer informed.' },
+  { id: 'support', ref: 'A5', name: 'Support agent', job: 'Triages service requests, returns and complaints against your policy.' },
+  { id: 'finance', ref: 'A6', name: 'Finance agent', job: 'Matches payments to orders, chases invoices and writes the daily numbers.' },
 ] as const;
 
 export type AgentId = (typeof AGENTS)[number]['id'];
@@ -229,59 +228,67 @@ export interface ScenarioStep {
 export interface Scenario {
   id: string;
   label: string;
+  /** The kind of business used for this example. */
+  sector: string;
   title: string;
   steps: ScenarioStep[];
 }
 
-/** Illustrative walk-throughs for an online clothing brand. Not client data. */
+/** Illustrative walk-throughs, one per kind of business. Not client data. */
 export const SCENARIOS: Scenario[] = [
   {
-    id: 'size',
-    label: 'Size question',
-    title: 'A shopper asks about fit at 11:40 pm',
+    id: 'enquiry',
+    label: 'New enquiry',
+    sector: 'Furniture retailer',
+    title: 'A customer asks about a sofa at 11:40 pm',
     steps: [
-      { agent: 'customer', text: '“Is the linen overshirt true to size? I’m usually a medium.”' },
-      { agent: 'enquiry', text: 'Reads the size chart and fit notes for the overshirt, replies with chest and length for M.' },
-      { agent: 'stock', text: 'Confirms M is in stock in two colours; L is down to one piece.' },
-      { agent: 'enquiry', text: 'Sends both colours with a checkout link and the delivery estimate for the shopper’s pincode.' },
-      { agent: 'sales', text: 'Order placed. Notes the customer’s size for next time.' },
+      { agent: 'customer', text: '“Do you have the three-seater in grey, and how soon can it be delivered?”' },
+      { agent: 'enquiry', text: 'Finds the model in the catalogue and replies with the dimensions, fabric options and price.' },
+      { agent: 'inventory', text: 'Confirms grey is in the warehouse; the green fabric is made to order.' },
+      { agent: 'fulfilment', text: 'Checks the delivery calendar for the customer’s area and offers two slots this week.' },
+      { agent: 'sales', text: 'Sends an order link with the chosen slot held for 24 hours, and records the lead.' },
     ],
   },
   {
-    id: 'cart',
-    label: 'Abandoned cart',
-    title: 'A cart is left with two items in it',
+    id: 'quote',
+    label: 'Quote follow-up',
+    sector: 'Automotive workshop',
+    title: 'A repair quote has gone unanswered for three days',
     steps: [
-      { agent: 'sales', text: 'Spots a cart idle for three hours: one kurta set, one dupatta.' },
-      { agent: 'stock', text: 'Checks both are still available so the reminder does not promise sold-out stock.' },
-      { agent: 'sales', text: 'Drafts a WhatsApp reminder. A discount is outside its limits, so it asks first.' },
-      { agent: 'owner', text: 'You approve free shipping instead of a discount — one tap.', gate: true },
-      { agent: 'sales', text: 'Sends the reminder with free shipping applied. Cart recovered.' },
+      { agent: 'sales', text: 'Spots an open quote for a brake and suspension job with no reply.' },
+      { agent: 'inventory', text: 'Checks the parts are still in stock, so the follow-up does not promise what cannot be done.' },
+      { agent: 'sales', text: 'Drafts a follow-up. The customer asked about price, and a discount is outside its limits, so it asks first.' },
+      { agent: 'owner', text: 'You approve a free pick-up and drop instead of a discount — one tap.', gate: true },
+      { agent: 'sales', text: 'Sends the offer. The customer accepts.' },
+      { agent: 'fulfilment', text: 'Books the workshop bay and sends the customer a reminder for the day.' },
     ],
   },
   {
     id: 'order',
-    label: 'Order to doorstep',
-    title: 'A cash-on-delivery order comes in',
+    label: 'Order to delivery',
+    sector: 'Online store',
+    title: 'An order comes in on a Sunday',
     steps: [
-      { agent: 'dispatch', text: 'Messages the buyer to confirm the COD order and the address.' },
-      { agent: 'stock', text: 'Reserves the pieces and updates stock on the website and marketplace listing.' },
-      { agent: 'dispatch', text: 'Books the courier, generates the label and sends the tracking link.' },
-      { agent: 'books', text: 'Logs the order as COD-pending and matches it when the remittance arrives.' },
-      { agent: 'dispatch', text: 'Delivered. Asks for a review two days later.' },
+      { agent: 'sales', text: 'Confirms the order and the delivery address with the buyer.' },
+      { agent: 'inventory', text: 'Reserves the items and updates availability everywhere the product is listed.' },
+      { agent: 'fulfilment', text: 'Books the carrier, prints the label and sends the tracking link.' },
+      { agent: 'finance', text: 'Records the payment as pending and matches it when the money arrives.' },
+      { agent: 'support', text: 'Delivered. Checks in two days later and asks for a review.' },
     ],
   },
   {
-    id: 'return',
-    label: 'Return request',
-    title: 'A customer wants to exchange a size',
+    id: 'service',
+    label: 'Service request',
+    sector: 'Appliance service company',
+    title: 'A customer reports a fault',
     steps: [
-      { agent: 'customer', text: '“The trousers are too long. Can I swap for a 30?”' },
-      { agent: 'returns', text: 'Checks the order is inside the exchange window and the item is eligible.' },
-      { agent: 'stock', text: 'Size 30 is available. Holds one piece for the exchange.' },
-      { agent: 'returns', text: 'The item was bought on sale, which your policy flags for review.' },
-      { agent: 'owner', text: 'You approve the exchange. The agent never bends policy on its own.', gate: true },
-      { agent: 'dispatch', text: 'Books the reverse pickup and ships the replacement.' },
+      { agent: 'customer', text: '“The unit you installed last year has stopped cooling.”' },
+      { agent: 'support', text: 'Finds the installation record and asks two questions to narrow down the fault.' },
+      { agent: 'inventory', text: 'The likely part is in stock at the nearest depot.' },
+      { agent: 'support', text: 'The warranty ended three weeks ago. Your policy sends borderline cases to a person.' },
+      { agent: 'owner', text: 'You approve a free repair as goodwill. The agent never bends policy on its own.', gate: true },
+      { agent: 'fulfilment', text: 'Books a technician for tomorrow morning and confirms the visit with the customer.' },
+      { agent: 'finance', text: 'Logs the goodwill repair so the cost shows in this month’s numbers.' },
     ],
   },
 ];
@@ -289,7 +296,7 @@ export const SCENARIOS: Scenario[] = [
 export const AGENT_PRINCIPLES = [
   {
     title: 'Start with the bottleneck',
-    text: 'We map how orders, enquiries and stock actually move through your business, then automate the step that costs the most time. Sometimes that needs an agent; sometimes a plain script is the better answer.',
+    text: 'We map how enquiries, orders and jobs actually move through your business, then automate the step that costs the most time. Sometimes that needs an agent; sometimes a plain script is the better answer.',
   },
   {
     title: 'Agents propose, rules decide',
@@ -297,11 +304,11 @@ export const AGENT_PRINCIPLES = [
   },
   {
     title: 'Grounded in your data',
-    text: 'Answers come from your catalogue, policies and order history — not from a model’s imagination. Every action is logged so you can see who did what, and why.',
+    text: 'Answers come from your own catalogue, price lists, policies and records — not from a model’s imagination. Every action is logged so you can see who did what, and why.',
   },
   {
     title: 'Built into what you already use',
-    text: 'WhatsApp, Instagram, your storefront, courier and payment accounts. No new dashboard to learn unless you want one.',
+    text: 'Your messaging channels, website, CRM, stock and accounting systems. No new dashboard to learn unless you want one.',
   },
 ] as const;
 
@@ -401,20 +408,6 @@ export const EAK_CAPABILITIES: { name: string; area: string; status: CapabilityS
   },
 ];
 
-export type GateStatus = 'Completed' | 'Active' | 'Planned';
-
-export const EAK_ROADMAP: { gate: number; title: string; milestone: string; status: GateStatus }[] = [
-  { gate: 0, title: 'Repository reset & canonical foundations', milestone: 'Clean repository, verified docs', status: 'Completed' },
-  { gate: 1, title: 'Foundation product & Tauri spine', milestone: 'Developer preview', status: 'Completed' },
-  { gate: 2, title: 'Model intelligence & boundary isolation', milestone: 'Real AI engineering workflow', status: 'Active' },
-  { gate: 3, title: 'Component intelligence & parametric search', milestone: 'Component-aware engineering', status: 'Active' },
-  { gate: 4, title: 'Schematic synthesis & netlist generation', milestone: 'Schematic-capable', status: 'Active' },
-  { gate: 5, title: 'PCB physical geometry & placement', milestone: 'PCB-capable', status: 'Active' },
-  { gate: 6, title: 'Verification & physics engine', milestone: 'Verified engineering workflow', status: 'Active' },
-  { gate: 7, title: 'Autonomous multi-agent engineering crew', milestone: 'Autonomous workflow orchestration', status: 'Planned' },
-  { gate: 8, title: 'Manufacturing & supply-chain compilation', milestone: 'Public v1', status: 'Planned' },
-];
-
 export const EAK_STACK = [
   { layer: 'Core kernel', tech: 'Rust', role: 'Deterministic fold over an event log, typed physical units, architecture boundaries enforced by the crate graph.' },
   { layer: 'Desktop shell', tech: 'Tauri v2', role: 'A light local-first desktop runtime. Your design files stay on your machine.' },
@@ -447,11 +440,11 @@ export const TENETS = [
 export const FAQS = [
   {
     q: 'What does Tusk Innovations do?',
-    a: 'Two things. We design electronics — schematics, multi-layer PCBs and embedded firmware — and take hardware from concept to a manufacturable, tested product. And we build AI automation for businesses: small teams of AI agents that handle sales and operations work.',
+    a: 'Tusk is a deep-tech company with two practices. We engineer hardware — schematics, multi-layer PCBs and embedded firmware — from concept to a manufacturable, tested product. And we build autonomous multi-agent AI systems that run sales and operations work for businesses in any sector.',
   },
   {
-    q: 'We are a small online brand. Is AI automation realistic for us?',
-    a: 'Yes — that is who it is designed for. We start with one bottleneck, such as answering enquiries or following up abandoned carts, connect an agent to the tools you already use, and expand only once it is earning its keep.',
+    q: 'We are a small business. Is AI automation realistic for us?',
+    a: 'Yes. Retail, furniture, automotive, logistics, services — the pattern is the same. We start with one bottleneck, such as answering enquiries or following up quotes, connect an agent to the tools you already use, and expand only once it is earning its keep.',
   },
   {
     q: 'Will an AI agent make decisions without asking us?',
@@ -474,71 +467,3 @@ export const FAQS = [
     a: 'Send a short brief through the enquiry form or by email. We will set up a discovery call, sign an NDA if you need one, and come back with a scoped proposal.',
   },
 ] as const;
-
-/* ------------------------------------------------------------------ */
-/* Insights                                                             */
-/* ------------------------------------------------------------------ */
-
-export interface Article {
-  slug: string;
-  title: string;
-  date: string;
-  minutes: number;
-  topic: string;
-  excerpt: string;
-  body: string[];
-}
-
-export const ARTICLES: Article[] = [
-  {
-    slug: 'why-hardware-engineering-needs-canonical-state',
-    title: 'Why hardware engineering demands canonical state, not loose CAD files',
-    date: '2026-10-15',
-    minutes: 6,
-    topic: 'Architecture',
-    excerpt:
-      'Traditional EDA tools store truth across disparate file formats. Treating the engineering model as an immutable event stream prevents a whole class of desynchronisation bugs.',
-    body: [
-      'In conventional electronics workflows, engineering truth is scattered across unstructured datasheets, isolated schematic files (.kicad_sch), PCB layouts (.kicad_pcb), and separate spreadsheet BOMs.',
-      'When an engineer updates an op-amp feedback resistor in the schematic, the PCB routing or heat dissipation calculations may fall out of sync silently. When AI is introduced into this paradigm without a single source of truth, hallucinations produce disastrous physical outcomes.',
-      'At Tusk, we designed Electronics Agent Kit around a non-negotiable rule: external file formats are never the source of truth. The EAK runtime maintains a canonical event log. Every component choice, net connection, and pin mapping is committed only through validated deterministic verification checks.',
-    ],
-  },
-  {
-    slug: 'clean-architecture-in-rust-eda',
-    title: 'Enforcing clean architecture at compile time in Rust',
-    date: '2026-09-28',
-    minutes: 8,
-    topic: 'Engineering',
-    excerpt:
-      'How we structured EAK into concentric rings where dependencies point only inward, so UI frameworks, CAD wrappers and LLMs remain peripheral adapters.',
-    body: [
-      'EDA software tends to grow into monolithic systems with tight coupling between geometric rendering engines, schematic databases, and file parsers.',
-      'In EAK, we enforce Robert C. Martin’s Clean Architecture using Cargo workspace crate boundaries. The central kernel (eak-runtime) depends only on domain definitions (eak-domain), physical units (eak-units), and abstract ports (eak-ports).',
-      'This means our KiCad integration (eak-kicad), desktop UI (Tauri), and LLM reasoning providers (eak-reasoning) are merely peripheral adapters. They can be refactored, replaced, or mocked in tests without altering a single line of core engineering logic.',
-    ],
-  },
-  {
-    slug: 'from-intent-to-verified-board',
-    title: 'From intent in to manufactured board out: the engineering pipeline',
-    date: '2026-09-10',
-    minutes: 5,
-    topic: 'Research',
-    excerpt:
-      'An inside look at the pipeline that guides raw product requirements toward verified manufacturing packages without sacrificing engineering rigour.',
-    body: [
-      'Building an electronic device requires passing through distinct engineering phases: requirement interpretation, component selection, datasheet electrical constraint extraction, schematic creation, physics validation, and PCB routing.',
-      'We do not treat AI as a conversational gimmick that spits out complete circuit boards blindly. Instead, AI proposes incremental modifications across a validated capability seam.',
-      'Each proposal must pass deterministic physics and connectivity checks before it can alter the canonical engineering model. The result is verifiable engineering progression.',
-    ],
-  },
-];
-
-export function formatDate(iso: string): string {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}

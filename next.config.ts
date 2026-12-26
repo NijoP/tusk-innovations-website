@@ -59,6 +59,8 @@ const nextConfig: NextConfig = {
       { source: '/services/ai-solutions', destination: '/ai-agents', permanent: true },
       { source: '/technology', destination: '/electronics-agent-kit', permanent: true },
       { source: '/open-source', destination: '/electronics-agent-kit', permanent: true },
+      { source: '/insights', destination: '/electronics-agent-kit', permanent: true },
+      { source: '/insights/:slug', destination: '/electronics-agent-kit', permanent: true },
     ];
   },
 };
