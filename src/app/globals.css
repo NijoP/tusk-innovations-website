@@ -2454,19 +2454,22 @@ summary:focus-visible {
   box-shadow: 0 1px 2px rgb(21 23 26 / 0.04), 0 12px 32px -18px rgb(21 23 26 / 0.18);
 }
 
-/* The scene box has a fixed shape, so nothing moves when WebGL starts. */
+/* The visual sits directly on the page: no card, no fill. Its box has a
+   fixed shape, so nothing moves when it loads. */
 .scene {
   position: relative;
   width: 100%;
   max-width: 100%;
   aspect-ratio: 5 / 4;
   margin-block: 1.25rem 0.5rem;
-  border-radius: 1.25rem;
-  background:
-    radial-gradient(60% 55% at 50% 58%, rgb(255 77 0 / 0.1), transparent 70%),
-    linear-gradient(180deg, #fafafa, #f1f1f0);
-  overflow: hidden;
-  contain: layout paint;
+}
+
+.scene--image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .scene-canvas,

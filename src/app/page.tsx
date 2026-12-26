@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { AgentFloor } from '@/components/AgentFloor';
 import { CtaBand, Faq, JsonLd, Stackup } from '@/components/Blocks';
-import { Scene } from '@/components/Scene';
+import { HeroVisual, hasHeroVisual } from '@/components/HeroVisual';
 import { EAK_CAPABILITIES, FAQS, TENETS } from '@/lib/site';
 
 const count = (s: string) => EAK_CAPABILITIES.filter((c) => c.status === s).length;
@@ -34,7 +34,7 @@ export default function HomePage() {
             <span className="tag tag--bare">Thiruvananthapuram, India · Sheet 1 of 5</span>
           </div>
 
-          <div className="hero-grid">
+          <div className={hasHeroVisual() ? 'hero-grid' : undefined}>
           <h1 className="display">
             <span>
               <span className="ln">Boards that boot.</span>
@@ -46,7 +46,7 @@ export default function HomePage() {
             </span>
           </h1>
 
-          <Scene kind="module" label="3D model of an embedded compute module: aluminium carrier, white circuit board and an orange heat sink." />
+          <HeroVisual label="Hardware designed by Tusk Innovations." />
 
           <div className="hero-row">
             <p className="lede lede--wide">

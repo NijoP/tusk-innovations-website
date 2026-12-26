@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AgentFloor } from '@/components/AgentFloor';
-import { Scene } from '@/components/Scene';
 import { CtaBand, Faq, JsonLd, PageHead } from '@/components/Blocks';
 import { AGENTS, AGENT_PRINCIPLES, AGENT_SERVICES, COMPANY, SITE_URL } from '@/lib/site';
 
@@ -93,7 +92,6 @@ export default function AiAgentsPage() {
       <PageHead
         refTag="U2 / AI agents"
         sheet="Sheet 3 of 5"
-        scene={<Scene kind="agents" label="3D model of six agent nodes linked to one central core." />}
         title="A team of AI agents for your growing business."
         aside={
           <div className="cta-row">

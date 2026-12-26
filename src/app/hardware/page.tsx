@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CtaBand, JsonLd, PageHead, Stackup } from '@/components/Blocks';
-import { Scene } from '@/components/Scene';
+import { HeroVisual, hasHeroVisual } from '@/components/HeroVisual';
 import { COMPANY, HARDWARE_SERVICES, SITE_URL, TENETS } from '@/lib/site';
 
 const DESCRIPTION =
@@ -88,7 +88,7 @@ export default function HardwarePage() {
       <PageHead
         refTag="U1 / Hardware"
         sheet="Sheet 2 of 5"
-        scene={<Scene kind="module" label="3D model of an embedded compute module that separates into its layers as you scroll." />}
+        scene={hasHeroVisual() ? <HeroVisual label="Hardware designed by Tusk Innovations." /> : undefined}
         title="Deep-tech hardware, from schematic to tested board."
         aside={
           <div className="cta-row">

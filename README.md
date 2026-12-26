@@ -69,3 +69,15 @@ Only `RESEND_API_KEY` is required. Without it the enquiry form still works: it h
 
 Old URLs (`/services/*`, `/technology`, `/open-source`) redirect permanently to their new homes. The apex domain
 redirects to `www` in `vercel.json`.
+
+## Hero visual
+
+The hero shows a real asset only. Add one of these and deploy:
+
+- `public/models/hardware.glb` — a 3D model exported from KiCad, EasyEDA or Blender. It is shown in a WebGL viewer
+  with studio HDRI lighting and a soft shadow, directly on the page. Meshopt compression is supported; Draco is not.
+  Keep the file under about 5 MB.
+- `public/hero/hardware.webp` (or `.avif`, `.png`, `.jpg`) — a rendered image, ideally with a transparent or white
+  background.
+
+The model is used if both exist. With neither, the hero is typographic.
