@@ -1,251 +1,298 @@
-import Link from 'next/link';
 import Image from 'next/image';
-import type { Metadata } from 'next';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Bot,
-  Cpu,
-  Rocket,
-  ShieldCheck,
-  CheckCircle2,
-  Terminal,
-  Activity,
-  Layers,
-  Sparkles,
-} from 'lucide-react';
-import { GithubIcon } from '@/components/SocialIcons';
-import { HeroEngineeringBackground } from '@/components/HeroEngineeringBackground';
-import { HeroRecognitionMarquee } from '@/components/HeroRecognitionMarquee';
-import { InteractiveCapabilities } from '@/components/InteractiveCapabilities';
-import { InteractiveDevelopmentTimeline } from '@/components/InteractiveDevelopmentTimeline';
-import { AchievementsMilestonesSection } from '@/components/AchievementsMilestonesSection';
-import { CompanyRegistrationsSection } from '@/components/CompanyRegistrationsSection';
-import { HomeFAQSection } from '@/components/HomeFAQSection';
-import { GuidedProjectEnquiry } from '@/components/GuidedProjectEnquiry';
+import Link from 'next/link';
+import { AgentFloor } from '@/components/AgentFloor';
+import { CtaBand, Faq, JsonLd, Stackup } from '@/components/Blocks';
+import { HeroBoard } from '@/components/HeroBoard';
+import { EAK_CAPABILITIES, FAQS, TENETS } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'TUSK Innovations | Official Website — AI & Electronics Engineering',
-  description:
-    'TUSK Innovations Global Private Limited is an AI and electronics engineering startup based in Kerala, India, building intelligent software, AI solutions, PCB designs and complete technology products.',
-  alternates: {
-    canonical: 'https://www.tuskinnovations.in',
-  },
-  openGraph: {
-    title: 'TUSK Innovations | Official Website — AI & Electronics Engineering',
-    description:
-      'TUSK Innovations Global Private Limited is an AI and electronics engineering startup based in Kerala, India, building intelligent software, AI solutions, PCB designs and complete technology products.',
-    url: 'https://www.tuskinnovations.in',
-    siteName: 'TUSK Innovations',
-    type: 'website',
-  },
+const count = (s: string) => EAK_CAPABILITIES.filter((c) => c.status === s).length;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 };
 
 export default function HomePage() {
   return (
-    <div className="bg-[#faf9f5] dark:bg-[#0a0c0f] text-[#141413] dark:text-[#f5f5f7] min-h-screen transition-colors duration-200">
-      {/* =========================================================================
-          SECTION 1 — HERO
-          ========================================================================= */}
-      <section className="relative min-h-[92vh] flex flex-col justify-center pt-24 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-[#e6e4dc] dark:border-neutral-800">
-        <HeroEngineeringBackground />
-
-        <div className="relative z-10 mx-auto max-w-5xl text-center space-y-8">
-          {/* Eyebrow badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#e6e4dc] dark:border-neutral-800 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-[#da552f] dark:bg-[#ff5500] animate-pulse" />
-            <span className="text-xs font-mono font-medium tracking-wider uppercase text-[#5a5a55] dark:text-neutral-400">
-              TUSK Innovations Global Pvt. Ltd.
-            </span>
+    <>
+      {/* ---------- Hero ---------- */}
+      <section className="hero">
+        <div className="wrap">
+          <div className="hero-meta">
+            <span className="tag">Tusk Innovations Global Pvt. Ltd.</span>
+            <span className="tag tag--bare">Thiruvananthapuram, India · Sheet 1 of 6</span>
           </div>
 
-          {/* Primary Headline */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif tracking-tight text-[#141413] dark:text-white leading-[1.08] max-w-4xl mx-auto">
-            Engineering What&apos;s Next.
+          <h1 className="display">
+            <span>Boards that boot.</span>
+            <span>
+              Agents that <em>close.</em>
+            </span>
           </h1>
 
-          {/* Supporting Headline & Description */}
-          <div className="space-y-3 max-w-2xl mx-auto">
-            <p className="text-lg sm:text-2xl font-serif text-[#141413] dark:text-neutral-200 tracking-tight">
-              Intelligent Software. Advanced Electronics. Complete Solutions.
+          <div className="hero-row">
+            <p className="lede lede--wide">
+              We design electronics and embedded systems, and we deploy teams of AI agents that run sales and operations for
+              growing businesses. Both are engineered the same way: every step checked, nothing guessed.
             </p>
-            <p className="text-base sm:text-lg text-[#5a5a55] dark:text-neutral-400 font-sans leading-relaxed">
-              TUSK Innovations is the public brand of TUSK Innovations Global Private Limited, an independent AI and electronics engineering company based in Thiruvananthapuram, Kerala, India. We architect intelligent software and engineer physical electronic hardware from concept to verified production.
+            <div className="cta-row">
+              <Link href="/contact" className="btn">
+                Start a project <span className="arr" aria-hidden="true">→</span>
+              </Link>
+              <Link href="#practices" className="btn btn--ghost">
+                See what we do
+              </Link>
+            </div>
+          </div>
+
+          <figure>
+            <div className="board">
+              <HeroBoard />
+            </div>
+            <figcaption className="board-cap mono">
+              <span>Fig. 1 — One board, two practices: hardware on the left, an agent team on the right.</span>
+              <span>Not to scale</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* ---------- Recognition ---------- */}
+      <section className="sec sec--tight" aria-labelledby="recognition-h">
+        <div className="wrap">
+          <h2 id="recognition-h" className="tag" style={{ marginBottom: '1.25rem' }}>
+            Selected by · registered with
+          </h2>
+          <ul className="creds">
+            <li>
+              <span className="mono muted">Selection</span>
+              <b>NVIDIA Inception Program</b>
+              <span>Part of NVIDIA’s programme for AI startups.</span>
+            </li>
+            <li>
+              <span className="mono muted">Selection</span>
+              <b>Kerala Startup Mission Idea Grant</b>
+              <span>For AI-assisted electronics engineering.</span>
+            </li>
+            <li>
+              <span className="mono muted">Registration</span>
+              <b>DPIIT-recognised startup</b>
+              <span>Startup India, Government of India.</span>
+            </li>
+            <li>
+              <span className="mono muted">Registration</span>
+              <b>Incorporated with the MCA</b>
+              <span>Private limited company, registered in Kerala.</span>
+            </li>
+          </ul>
+          <p style={{ marginTop: '1.5rem' }}>
+            <Link href="/about#recognition" className="link">
+              Details and registry links <span className="arr" aria-hidden="true">→</span>
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* ---------- Two practices ---------- */}
+      <section className="sec sec--rule" id="practices">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="tag">TP1 / What we do</span>
+            <h2 className="h2">Two practices. One way of working.</h2>
+            <p className="muted">
+              A circuit either passes its rule checks or it doesn’t. We hold software agents to the same standard: narrow
+              jobs, hard limits, and a person in the loop where it matters.
             </p>
           </div>
 
-          {/* Primary & Secondary CTAs */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold text-[#faf9f5] dark:text-[#141413] bg-[#141413] dark:bg-white hover:bg-[#282725] dark:hover:bg-neutral-200 rounded-full transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#da552f]"
-            >
-              <span>Start a Project</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="#what-we-build"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold text-[#141413] dark:text-white bg-white dark:bg-neutral-900 border border-[#e6e4dc] dark:border-neutral-800 hover:bg-[#f5f4ee] dark:hover:bg-neutral-800 rounded-full transition-all duration-200 shadow-2xs hover:-translate-y-0.5"
-            >
-              <span>Explore What We Build</span>
-            </Link>
-          </div>
-
-          {/* Animated Official Logo Marquee */}
-          <div className="pt-10 border-t border-[#e6e4dc]/80 dark:border-neutral-800/80 max-w-4xl mx-auto">
-            <HeroRecognitionMarquee />
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 2 — WHAT WE BUILD (INTERACTIVE CAPABILITY EXPLORATION)
-          ========================================================================= */}
-      <section id="what-we-build" className="py-14 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-b border-[#e6e4dc] dark:border-neutral-800">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
-          <span className="text-xs font-mono font-medium text-[#da552f] dark:text-[#ff5500] uppercase tracking-wider">
-            Interactive Capability Exploration
-          </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-serif tracking-tight text-[#141413] dark:text-white">
-            What We Build
-          </h2>
-          <p className="text-sm sm:text-base text-[#5a5a55] dark:text-neutral-400 font-sans">
-            Explore our three core engineering pillars. Select a capability to inspect our technical scope and studio assets.
-          </p>
-        </div>
-
-        <InteractiveCapabilities />
-      </section>
-
-      {/* =========================================================================
-          SECTION 3 — SERVICES
-          ========================================================================= */}
-      <section id="services" className="py-14 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-b border-[#e6e4dc] dark:border-neutral-800">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
-          <span className="text-xs font-mono font-medium text-[#da552f] dark:text-[#ff5500] uppercase tracking-wider">
-            Client Engagements
-          </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-serif tracking-tight text-[#141413] dark:text-white">
-            Dedicated Services
-          </h2>
-          <p className="text-sm sm:text-base text-[#5a5a55] dark:text-neutral-400 font-sans">
-            Specialized engineering partnerships from tactical components to complete commercial deliverables.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#121418] border border-[#e6e4dc] dark:border-neutral-800 space-y-4 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between">
-            <div className="space-y-3">
-              <span className="text-xs font-mono text-[#da552f] dark:text-[#ff5500] font-semibold uppercase">Service 01</span>
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#141413] dark:text-white">AI Solutions for Businesses</h3>
-              <p className="text-xs text-[#5a5a55] dark:text-neutral-400 leading-relaxed">
-                Custom AI applications, autonomous agents, and deterministic process automation engineered around your company&apos;s operational bottlenecks.
+          <div className="split">
+            <article className="panel rv">
+              <div className="panel-top">
+                <span className="tag">U1 / Hardware</span>
+                <span className="panel-no" aria-hidden="true">
+                  01
+                </span>
+              </div>
+              <h3 className="h2">Hardware design &amp; embedded engineering</h3>
+              <p className="muted">
+                Deep-tech electronics from schematic to tested board: circuit design, multi-layer PCB layout, firmware and
+                the manufacturing package that goes to the fab.
               </p>
-            </div>
-            <Link
-              href="/services/ai-solutions"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#141413] dark:text-white hover:text-[#da552f] dark:hover:text-[#ff5500] transition-colors pt-2"
-            >
-              <span>Explore AI Solutions</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
+              <ul className="pins">
+                <li>
+                  <span>01</span>
+                  <span>Schematics &amp; multi-layer PCB layout</span>
+                </li>
+                <li>
+                  <span>02</span>
+                  <span>Firmware for ARM Cortex-M, STM32, ESP32</span>
+                </li>
+                <li>
+                  <span>03</span>
+                  <span>IoT, sensors &amp; power electronics</span>
+                </li>
+                <li>
+                  <span>04</span>
+                  <span>DFM, BOM, bring-up &amp; manufacturing hand-off</span>
+                </li>
+              </ul>
+              <Link href="/hardware" className="link">
+                Hardware engineering <span className="arr" aria-hidden="true">→</span>
+              </Link>
+            </article>
 
-          <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#121418] border border-[#e6e4dc] dark:border-neutral-800 space-y-4 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between">
-            <div className="space-y-3">
-              <span className="text-xs font-mono text-[#da552f] dark:text-[#ff5500] font-semibold uppercase">Service 02</span>
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#141413] dark:text-white">Electronics &amp; PCB Engineering</h3>
-              <p className="text-xs text-[#5a5a55] dark:text-neutral-400 leading-relaxed">
-                Complete circuit design, multi-layer high-speed PCB layouts, embedded firmware (ARM, STM32, ESP32), and manufacturing preparation.
+            <article className="panel panel--mask on-dark rv">
+              <div className="panel-top">
+                <span className="tag">U2 / AI agents</span>
+                <span className="panel-no" aria-hidden="true">
+                  02
+                </span>
+              </div>
+              <h3 className="h2">AI agents for sales &amp; operations</h3>
+              <p className="muted">
+                Automation for businesses that are growing faster than their team. For an online clothing brand, that is a
+                handful of agents answering enquiries, recovering carts, syncing stock and booking couriers.
               </p>
-            </div>
-            <Link
-              href="/services/electronics-pcb"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#141413] dark:text-white hover:text-[#da552f] dark:hover:text-[#ff5500] transition-colors pt-2"
-            >
-              <span>Explore Electronics Engineering</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#121418] border border-[#e6e4dc] dark:border-neutral-800 space-y-4 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between">
-            <div className="space-y-3">
-              <span className="text-xs font-mono text-[#da552f] dark:text-[#ff5500] font-semibold uppercase">Service 03</span>
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-[#141413] dark:text-white">Complete Product Development</h3>
-              <p className="text-xs text-[#5a5a55] dark:text-neutral-400 leading-relaxed">
-                Full-cycle technical ownership: requirements discovery, system architecture, hardware-software co-design, testing, and verified handover.
-              </p>
-            </div>
-            <Link
-              href="/services/product-development"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#141413] dark:text-white hover:text-[#da552f] dark:hover:text-[#ff5500] transition-colors pt-2"
-            >
-              <span>Explore Product Development</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+              <ul className="pins">
+                <li>
+                  <span>01</span>
+                  <span>Enquiries on WhatsApp, Instagram &amp; store chat</span>
+                </li>
+                <li>
+                  <span>02</span>
+                  <span>Cart recovery &amp; repeat-buyer follow-up</span>
+                </li>
+                <li>
+                  <span>03</span>
+                  <span>Stock sync, dispatch &amp; returns</span>
+                </li>
+                <li>
+                  <span>04</span>
+                  <span>Daily numbers, with every action logged</span>
+                </li>
+              </ul>
+              <Link href="/ai-agents" className="link">
+                AI automation <span className="arr" aria-hidden="true">→</span>
+              </Link>
+            </article>
           </div>
         </div>
+      </section>
 
-        <div className="mt-12 text-center">
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5 text-xs font-semibold text-[#faf9f5] dark:text-[#141413] bg-[#141413] dark:bg-white hover:bg-[#282725] dark:hover:bg-neutral-200 rounded-full transition-all shadow-sm"
-          >
-            <span>Discuss Your Project</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+      {/* ---------- Agent floor ---------- */}
+      <section className="sec sec--mask">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="tag">TP2 / Agents at work</span>
+            <h2 className="h2">A shift at an online clothing brand.</h2>
+            <p className="muted">
+              Pick a situation and watch the team handle it. When a step needs a decision only the owner should make, the
+              agents stop and wait — try it.
+            </p>
+          </div>
+          <AgentFloor />
         </div>
       </section>
 
-      {/* =========================================================================
-          SECTION 6 — HOW WE WORK (INTERACTIVE DEVELOPMENT TIMELINE)
-          ========================================================================= */}
-      <section id="approach" className="py-14 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-b border-[#e6e4dc] dark:border-neutral-800">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
-          <span className="text-xs font-mono font-medium text-[#da552f] dark:text-[#ff5500] uppercase tracking-wider">
-            Interactive Development Timeline
-          </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-serif tracking-tight text-[#141413] dark:text-white">
-            How We Work
-          </h2>
-          <p className="text-sm sm:text-base text-[#5a5a55] dark:text-neutral-400 font-sans">
-            A milestone-driven engineering sequence eliminating ambiguity. Select any stage to inspect deliverables and real lab evidence.
-          </p>
+      {/* ---------- Stackup ---------- */}
+      <section className="sec">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="tag">TP3 / How hardware moves</span>
+            <h2 className="h2">Six layers, concept to delivery.</h2>
+            <p className="muted">
+              Our process, drawn the way we would draw a board stackup. Come in at any layer — with an idea, a half-finished
+              design or a full specification.
+            </p>
+          </div>
+          <div className="rv">
+            <Stackup />
+          </div>
         </div>
-
-        <InteractiveDevelopmentTimeline />
       </section>
 
-      {/* =========================================================================
-          SECTION 7 — ACHIEVEMENTS & MILESTONES
-          ========================================================================= */}
-      <AchievementsMilestonesSection />
-
-      {/* =========================================================================
-          SECTION 8 — COMPANY REGISTRATIONS & RECOGNITIONS
-          ========================================================================= */}
-      <CompanyRegistrationsSection />
-
-      {/* =========================================================================
-          SECTION 9 — FAQ
-          ========================================================================= */}
-      <HomeFAQSection />
-
-      {/* =========================================================================
-          SECTION 10 — FINAL PROJECT CONSULTATION (GUIDED ENQUIRY)
-          ========================================================================= */}
-      <section className="py-14 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-8 sm:space-y-10">
-        <div className="text-center space-y-3">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif tracking-tight text-[#141413] dark:text-white">
-            What Are You Building Next?
-          </h2>
-          <p className="text-sm sm:text-base text-[#5a5a55] dark:text-neutral-400 max-w-xl mx-auto font-sans leading-relaxed">
-            Let&apos;s turn your engineering challenge into a working solution. Use our guided enquiry to initiate a confidential consultation.
-          </p>
+      {/* ---------- EAK ---------- */}
+      <section className="sec sec--paper">
+        <div className="wrap feature">
+          <div className="feature-copy">
+            <span className="tag">U3 / Our own tool</span>
+            <h2 className="h2">Electronics Agent Kit</h2>
+            <p className="muted">
+              An open-source prototype of an AI-native electronics workstation. Agents propose changes to a design;
+              deterministic engines check them. We publish exactly what works today and what doesn’t yet.
+            </p>
+            <dl className="meter">
+              <div>
+                <dt>Implemented</dt>
+                <dd>{count('Implemented')}</dd>
+              </div>
+              <div>
+                <dt>Partial</dt>
+                <dd>{count('Partial')}</dd>
+              </div>
+              <div>
+                <dt>Planned</dt>
+                <dd>{count('Planned')}</dd>
+              </div>
+            </dl>
+            <Link href="/electronics-agent-kit" className="link">
+              Capability matrix &amp; roadmap <span className="arr" aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <figure className="shot rv">
+            <div className="shot-bar mono">
+              <i aria-hidden="true" />
+              EAK prototype — 4-layer demo board
+            </div>
+            <Image
+              src="/assets/eak/pcb/eak-pcb-4layers.png"
+              alt="Screenshot of the Electronics Agent Kit prototype showing a schematic editor beside a four-layer PCB view, with a command log underneath."
+              width={1400}
+              height={900}
+              sizes="(min-width: 62rem) 56vw, 100vw"
+            />
+          </figure>
         </div>
-
-        <GuidedProjectEnquiry />
       </section>
-    </div>
+
+      {/* ---------- Tenets ---------- */}
+      <section className="sec sec--mask">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="tag">TP4 / Principles</span>
+            <h2 className="h2">Checked, not guessed.</h2>
+            <p className="muted">Three rules that apply whether the deliverable is a board or a bot.</p>
+          </div>
+          <ol className="tenets">
+            {TENETS.map((t) => (
+              <li key={t.n}>
+                <span className="mono">{t.n}</span>
+                <h3 className="h3">{t.title}</h3>
+                <p className="muted">{t.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ---------- FAQ ---------- */}
+      <section className="sec">
+        <div className="wrap two-col">
+          <div className="stack-gap">
+            <span className="tag">TP5 / Questions</span>
+            <h2 className="h2">Asked often.</h2>
+          </div>
+          <Faq />
+        </div>
+      </section>
+
+      <CtaBand />
+      <JsonLd data={faqSchema} />
+    </>
   );
 }

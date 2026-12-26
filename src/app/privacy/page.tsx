@@ -1,91 +1,92 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
-import { COMPANY_DETAILS } from '@/lib/data';
-import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd';
+import type { ReactNode } from 'react';
+import { PageHead } from '@/components/Blocks';
+import { COMPANY } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | TUSK Innovations',
+  title: 'Privacy',
   description:
-    'Privacy Policy, data protection practices, and compliance standards of TUSK Innovations Global Private Limited.',
-  alternates: {
-    canonical: 'https://www.tuskinnovations.in/privacy',
-  },
-  openGraph: {
-    title: 'Privacy Policy | TUSK Innovations',
-    description:
-      'Privacy Policy and Data Protection standards of TUSK Innovations Global Private Limited.',
-    url: 'https://www.tuskinnovations.in/privacy',
-    siteName: 'TUSK Innovations',
-  },
+    'What this website collects, why, and who handles it. No analytics, no advertising or tracking cookies, no third-party scripts.',
+  alternates: { canonical: '/privacy' },
 };
 
-export default function PrivacyPage() {
+function Heading({ children }: { children: ReactNode }) {
   return (
-    <div className="bg-[#faf9f5] dark:bg-[#0a0c0f] min-h-screen text-[#141413] dark:text-[#f5f5f7] transition-colors duration-200">
-      <BreadcrumbJsonLd
-        items={[
-          { name: 'Home', url: 'https://www.tuskinnovations.in/' },
-          { name: 'Privacy Policy', url: 'https://www.tuskinnovations.in/privacy' },
-        ]}
-      />
-      <section className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-b border-[#e6e4dc] dark:border-neutral-800">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-[#5a5a55] dark:text-neutral-400 hover:text-[#da552f] dark:hover:text-[#ff5500] transition-colors mb-6"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Return Home</span>
-        </Link>
-        <span className="text-xs font-mono font-medium text-[#da552f] dark:text-[#ff5500] uppercase tracking-wider block">
-          Governance &amp; Privacy Standards
-        </span>
-        <h1 className="text-4xl sm:text-5xl font-serif font-bold tracking-tight text-[#141413] dark:text-white mt-2">
-          Privacy Policy
-        </h1>
-        <p className="text-xs font-mono text-[#888780] dark:text-neutral-400 mt-3">
-          Effective Date: November 2026 • Statutory Identity: {COMPANY_DETAILS.cin}
-        </p>
-      </section>
+    <h2 className="h3" style={{ marginTop: '2em' }}>
+      {children}
+    </h2>
+  );
+}
 
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-8 text-sm text-[#5a5a55] dark:text-neutral-300 leading-relaxed">
-        <div className="bg-white dark:bg-[#121418] p-8 rounded-2xl border border-[#e6e4dc] dark:border-neutral-800 space-y-3 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <h2 className="text-xl font-serif font-bold text-[#141413] dark:text-white">1. Corporate Identity</h2>
-          <p>
-            This Privacy Policy governs the official digital portal of <strong>{COMPANY_DETAILS.legalName}</strong> (CIN: {COMPANY_DETAILS.cin}), with registered corporate headquarters at {COMPANY_DETAILS.address}.
-          </p>
-        </div>
+export default function PrivacyPage() {
+  const email = (
+    <a href={`mailto:${COMPANY.email}`} style={{ overflowWrap: 'anywhere' }}>
+      {COMPANY.email}
+    </a>
+  );
 
-        <div className="bg-white dark:bg-[#121418] p-8 rounded-2xl border border-[#e6e4dc] dark:border-neutral-800 space-y-3 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <h2 className="text-xl font-serif font-bold text-[#141413] dark:text-white">2. Information Collection</h2>
-          <p>
-            We collect personal and professional information strictly necessary to facilitate verified business communications, evaluate client project inquiries, and fulfill contractual engineering obligations:
-          </p>
-          <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#5a5a55] dark:text-neutral-400">
-            <li>Direct project inquiries (full name, work email address, company affiliation, technical requirements).</li>
-            <li>Standard server security logs (IP addresses, user agent headers) collected strictly for cybersecurity audit purposes.</li>
-          </ul>
-        </div>
+  return (
+    <>
+      <PageHead refTag="Doc / Privacy" sheet="Policy" title="Privacy.">
+        <p>We collect what you send us through the enquiry form, and we use it to reply. This page explains the details.</p>
+      </PageHead>
 
-        <div className="bg-white dark:bg-[#121418] p-8 rounded-2xl border border-[#e6e4dc] dark:border-neutral-800 space-y-3 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <h2 className="text-xl font-serif font-bold text-[#141413] dark:text-white">3. Local-First Engineering Runtimes</h2>
-          <p>
-            Our open-source software tools, including Electronics Agent Kit (EAK), are designed as local-first desktop runtimes. Local design files, schematic databases, PCB layouts, and simulation netlists remain stored exclusively on your local workstation and are never transmitted to our servers without explicit user command.
-          </p>
-        </div>
+      <section className="sec sec--tight sec--rule">
+        <div className="wrap">
+          <div className="prose">
+            <p className="mono muted">Last updated: December 2026</p>
 
-        <div className="bg-white dark:bg-[#121418] p-8 rounded-2xl border border-[#e6e4dc] dark:border-neutral-800 space-y-3 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <h2 className="text-xl font-serif font-bold text-[#141413] dark:text-white">4. Contact &amp; Grievances</h2>
-          <p>
-            For privacy inquiries, data subject access requests, or regulatory clarifications, you may contact our corporate office at:
-          </p>
-          <div className="p-4 bg-[#faf9f5] dark:bg-neutral-900 rounded-xl border border-[#e6e4dc] dark:border-neutral-800 font-mono text-xs text-[#141413] dark:text-white space-y-1">
-            <p>Email: {COMPANY_DETAILS.email}</p>
-            <p>Phone: {COMPANY_DETAILS.phone}</p>
-            <p>Address: {COMPANY_DETAILS.address}</p>
+            <Heading>Who we are</Heading>
+            <p>
+              This website is run by {COMPANY.legalName} (CIN{' '}
+              <span style={{ overflowWrap: 'anywhere' }}>{COMPANY.cin}</span>), which decides how the personal data
+              described here is used. Our registered office is {COMPANY.addressLines.join(', ')}.
+            </p>
+
+            <Heading>What this site does not do</Heading>
+            <p>
+              There are no analytics, no advertising or tracking cookies, and no third-party scripts. Fonts are served
+              from this site, so your browser does not contact a font provider.
+            </p>
+
+            <Heading>The enquiry form</Heading>
+            <p>
+              The form collects your name, your email address, the subject you choose and your message. Company and phone
+              number are optional. We use these details solely to reply to you.
+            </p>
+            <p>
+              When you press send, the enquiry is passed to our inbox by an email delivery provider, Resend. If delivery
+              is unavailable, the form offers to open your message in your own mail app instead. It is then sent only if
+              you choose to send it.
+            </p>
+            <p>
+              To limit abuse, the form briefly holds your IP address in server memory to count repeated submissions.
+            </p>
+
+            <Heading>Server logs</Heading>
+            <p>
+              The site is hosted by Vercel. Like most hosts, it keeps standard server logs, which include your IP address
+              and your browser’s user agent.
+            </p>
+
+            <Heading>Electronics Agent Kit</Heading>
+            <p>
+              Electronics Agent Kit is separate from this website. It is local-first software: your design files stay on
+              your machine. If you connect an outside AI service to it, what you send to that service is covered by that
+              service’s own terms.
+            </p>
+
+            <Heading>Links to other sites</Heading>
+            <p>We link to sites we do not run, such as GitHub and Kerala Startup Mission. Their own policies apply there.</p>
+
+            <Heading>Your data, your request</Heading>
+            <p>
+              You can ask to see the personal data we hold about you, to have it corrected or to have it deleted. Write
+              to {email}. We may need to confirm that the request comes from you.
+            </p>
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }
