@@ -1,7 +1,7 @@
 'use client';
 
 import { ReactLenis, type LenisRef } from 'lenis/react';
-import { cancelFrame, frame, motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { cancelFrame, frame, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { STACKUP } from '@/lib/site';
 
@@ -39,28 +39,6 @@ export function SmoothScroll() {
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   return <motion.span className="hdr-progress" aria-hidden="true" style={{ scaleX: scrollYProgress }} />;
-}
-
-function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
-  // The resting grey still meets AA contrast on the page background.
-  const color = useTransform(progress, range, ['#7f7f7f', '#f2f2f2']);
-  return <motion.span style={{ color }}>{children} </motion.span>;
-}
-
-/** A statement that sharpens word by word as it is scrolled through. */
-export function WordReveal({ text }: { text: string }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.5'] });
-  const words = text.split(' ');
-  return (
-    <p ref={ref} className="wreveal">
-      {words.map((w, i) => (
-        <Word key={`${w}-${i}`} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
-          {w}
-        </Word>
-      ))}
-    </p>
-  );
 }
 
 /** The six-stage process. The stage being read is lit; a rail tracks progress. */

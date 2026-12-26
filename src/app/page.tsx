@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { AgentFloor } from '@/components/AgentFloor';
 import { CtaBand, Faq, JsonLd, Stackup } from '@/components/Blocks';
-import { WordReveal } from '@/components/Motion';
+import { Scene } from '@/components/Scene';
 import { EAK_CAPABILITIES, FAQS, TENETS } from '@/lib/site';
 
 const count = (s: string) => EAK_CAPABILITIES.filter((c) => c.status === s).length;
@@ -34,6 +34,7 @@ export default function HomePage() {
             <span className="tag tag--bare">Thiruvananthapuram, India · Sheet 1 of 5</span>
           </div>
 
+          <div className="hero-grid">
           <h1 className="display">
             <span>
               <span className="ln">Boards that boot.</span>
@@ -44,6 +45,8 @@ export default function HomePage() {
               </span>
             </span>
           </h1>
+
+          <Scene kind="module" label="3D model of an embedded compute module: aluminium carrier, white circuit board and an orange heat sink." />
 
           <div className="hero-row">
             <p className="lede lede--wide">
@@ -59,6 +62,8 @@ export default function HomePage() {
                 See what we do
               </Link>
             </div>
+          </div>
+
           </div>
 
           <ul className="hero-index">
@@ -79,13 +84,6 @@ export default function HomePage() {
               </Link>
             </li>
           </ul>
-        </div>
-      </section>
-
-      {/* ---------- Statement ---------- */}
-      <section className="sec sec--rule">
-        <div className="wrap">
-          <WordReveal text="We engineer hardware that has to survive the real world, and autonomous AI systems that have to act without supervision. Both get the same discipline: every step verified, and a person approving what matters." />
         </div>
       </section>
 

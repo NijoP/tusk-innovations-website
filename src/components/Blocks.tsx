@@ -19,12 +19,14 @@ export function PageHead({
   title,
   children,
   aside,
+  scene,
 }: {
   refTag: string;
   sheet: string;
   title: ReactNode;
   children: ReactNode;
   aside?: ReactNode;
+  scene?: ReactNode;
 }) {
   return (
     <section className="phead">
@@ -33,10 +35,13 @@ export function PageHead({
           <span className="tag">{refTag}</span>
           <span className="tag tag--bare">{sheet}</span>
         </div>
-        <h1 className="h1">{title}</h1>
-        <div className="phead-row">
-          <div className="lede lede--wide">{children}</div>
-          {aside}
+        <div className={scene ? 'hero-grid' : undefined}>
+          <h1 className="h1">{title}</h1>
+          {scene}
+          <div className="phead-row">
+            <div className="lede lede--wide">{children}</div>
+            {aside}
+          </div>
         </div>
       </div>
     </section>

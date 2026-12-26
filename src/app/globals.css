@@ -1,31 +1,31 @@
 /*
  * Tusk Innovations — design system
  * ---------------------------------------------------------------
- * Matte black, graphite, off-white, hairlines. Signal orange is the
- * only colour and is used where attention matters. Type is Archivo
+ * White surfaces, charcoal type, hairlines, and signal orange as the
+ * one brand colour. Type is Archivo
  * with Martian Mono for labels. Mobile first: one column by default.
  */
 
 :root {
-  --bg: #0b0b0b;
-  --bg-2: #0e0e0f;
-  --bg-3: #141415;
-  --text: #f2f2f2;
-  --ivory-2: #0e0e0f;
-  --ivory-3: #1c1c1e;
-  --ink-2: #a6a6a6;
-  --ink-3: #8c8c8c;
-  --mask: #111112;
-  --mask-2: #18181a;
-  --mask-3: #2a2a2c;
-  --trace: #8c8c8c;
+  --bg: #ffffff;
+  --bg-2: #f5f5f4;
+  --bg-3: #ffffff;
+  --text: #15171a;
+  --ivory-2: #f5f5f4;
+  --ivory-3: #e8e8e9;
+  --ink-2: #454a52;
+  --ink-3: #636973;
+  --mask: #f5f5f4;
+  --mask-2: #f0f0f0;
+  --mask-3: #d9dbde;
+  --trace: #636973;
   --copper: #ff4d00;
-  --copper-ink: #ff4d00;
-  --copper-soft: #ff4d00;
-  --gold: #b4b4b4;
-  --line: rgb(255 255 255 / 0.1);
-  --line-strong: rgb(255 255 255 / 0.26);
-  --line-inv: rgb(255 255 255 / 0.1);
+  --copper-ink: #c23a00;
+  --copper-soft: #c23a00;
+  --gold: #636973;
+  --line: rgb(21 23 26 / 0.13);
+  --line-strong: rgb(21 23 26 / 0.78);
+  --line-inv: rgb(21 23 26 / 0.13);
 
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --max: 82rem;
@@ -239,7 +239,7 @@ textarea {
 }
 
 .sec--mask .muted {
-  color: rgb(242 242 242 / 0.74);
+  color: var(--ink-2);
 }
 
 .prose {
@@ -267,7 +267,7 @@ textarea {
 
 .sec--mask .tag,
 .on-dark .tag {
-  color: rgb(242 242 242 / 0.72);
+  color: var(--ink-2);
 }
 
 /* A test point: gold pad with a drilled centre. */
@@ -442,7 +442,7 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(11 11 11 / 0.82);
+  background: rgb(255 255 255 / 0.86);
   backdrop-filter: blur(14px) saturate(1.3);
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
   border-bottom: 1px solid var(--line);
@@ -838,7 +838,7 @@ textarea {
 }
 
 .panel--mask .muted {
-  color: rgb(242 242 242 / 0.76);
+  color: var(--ink-2);
 }
 
 .pins {
@@ -972,12 +972,12 @@ textarea {
   width: 0.3rem;
   height: 0.3rem;
   border-radius: 50%;
-  background: rgb(242 242 242 / 0.35);
+  background: rgb(21 23 26 / 0.35);
   transition: background-color 0.3s var(--ease);
 }
 
 .chip .mono {
-  color: rgb(242 242 242 / 0.62);
+  color: var(--ink-3);
 }
 
 .chip b {
@@ -1026,7 +1026,7 @@ textarea {
   flex-direction: column;
   min-height: 25rem;
   border-radius: 10px;
-  background: #080808;
+  background: var(--bg-2);
   border: 1px solid var(--mask-2);
   overflow: hidden;
 }
@@ -1053,7 +1053,7 @@ textarea {
   border: 0;
   border-radius: var(--radius);
   background: transparent;
-  color: rgb(242 242 242 / 0.72);
+  color: var(--ink-2);
   font-family: var(--mono);
   font-size: 0.8125rem;
   letter-spacing: 0.08em;
@@ -1114,12 +1114,12 @@ textarea {
 }
 
 .log li[data-who='customer'] .who {
-  color: rgb(242 242 242 / 0.62);
+  color: var(--ink-3);
 }
 
 .log li[data-who='customer'] p {
   font-style: italic;
-  color: rgb(242 242 242 / 0.86);
+  color: var(--ink-2);
 }
 
 .log li[data-who='owner'] .who {
@@ -1141,7 +1141,7 @@ textarea {
 .log-foot {
   padding: 0.8rem 1.15rem;
   border-top: 1px solid var(--mask-2);
-  color: rgb(242 242 242 / 0.62);
+  color: var(--ink-3);
 }
 
 @media (max-width: 30rem) {
@@ -1632,11 +1632,11 @@ textarea {
 }
 
 .field [aria-invalid='true'] {
-  border-color: #ff7a6b;
+  border-color: #b42318;
 }
 
 .field .err {
-  color: #ff7a6b;
+  color: #b42318;
   font-size: 0.9rem;
 }
 
@@ -1804,7 +1804,7 @@ fieldset {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgb(242 242 242 / 0.6);
+  color: var(--ink-3);
   margin-bottom: 0.5rem;
 }
 
@@ -1818,7 +1818,7 @@ fieldset {
 
 .ftr address {
   font-style: normal;
-  color: rgb(242 242 242 / 0.78);
+  color: var(--ink-2);
 }
 
 .ftr-word {
@@ -1829,7 +1829,7 @@ fieldset {
   line-height: 0.74;
   letter-spacing: -0.045em;
   color: transparent;
-  -webkit-text-stroke: 1px rgb(242 242 242 / 0.3);
+  -webkit-text-stroke: 1px rgb(21 23 26 / 0.3);
   user-select: none;
   overflow: hidden;
   padding-top: 0.06em;
@@ -1859,7 +1859,7 @@ fieldset {
 }
 
 .titleblock dt {
-  color: rgb(242 242 242 / 0.55);
+  color: var(--ink-3);
 }
 
 .titleblock dd {
@@ -1946,7 +1946,7 @@ fieldset {
 
 html {
   background: var(--bg);
-  color-scheme: dark;
+  color-scheme: light;
   /* hidden is the fallback for browsers without clip */
   overflow-x: hidden;
   overflow-x: clip;
@@ -1970,12 +1970,12 @@ pre {
 
 ::selection {
   background: var(--copper);
-  color: #0b0b0b;
+  color: var(--text);
 }
 
 .skip {
   background: var(--text);
-  color: #0b0b0b;
+  color: var(--bg);
 }
 
 /* ---------- buttons: orange is reserved for the primary action ---------- */
@@ -1984,13 +1984,13 @@ pre {
   min-height: 3.25rem;
   border-color: var(--copper);
   background: var(--copper);
-  color: #0b0b0b;
+  color: var(--text);
 }
 
 .btn:hover {
   background: var(--text);
   border-color: var(--text);
-  color: #0b0b0b;
+  color: var(--bg);
 }
 
 .btn--ghost,
@@ -2004,19 +2004,19 @@ pre {
 .btn--line:hover {
   background: var(--text);
   border-color: var(--text);
-  color: #0b0b0b;
+  color: var(--bg);
 }
 
 .btn--ivory {
   background: var(--text);
   border-color: var(--text);
-  color: #0b0b0b;
+  color: var(--bg);
 }
 
 .btn--ivory:hover {
   background: var(--copper);
   border-color: var(--copper);
-  color: #0b0b0b;
+  color: var(--text);
 }
 
 .btn--sm {
@@ -2089,7 +2089,7 @@ summary:focus-visible {
 .band .btn:hover {
   background: var(--text);
   border-color: var(--text);
-  color: #0b0b0b;
+  color: var(--bg);
 }
 
 .ftr {
@@ -2109,12 +2109,12 @@ summary:focus-visible {
 .choices label:has(input:checked) {
   background: var(--text);
   border-color: var(--text);
-  color: #0b0b0b;
+  color: var(--bg);
 }
 
 .chip[data-on='true'] .mono,
 .chip[data-on='true'] .job {
-  color: #3a3a3a;
+  color: rgb(255 255 255 / 0.8);
 }
 
 .st[data-s='Completed']::before,
@@ -2215,25 +2215,6 @@ summary:focus-visible {
   .hero-index {
     grid-template-columns: 1fr 1fr;
     column-gap: 3rem;
-  }
-}
-
-/* ---------- scroll-linked statement ---------- */
-
-.wreveal {
-  max-width: 58rem;
-  margin: 0;
-  font-weight: 650;
-  font-stretch: 106%;
-  font-size: clamp(1.5rem, 1rem + 2.6vw, 3.25rem);
-  line-height: 1.16;
-  letter-spacing: -0.025em;
-  color: var(--text);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wreveal span {
-    color: var(--text) !important;
   }
 }
 
@@ -2423,7 +2404,7 @@ summary:focus-visible {
 
 .chip[data-on='true'] *,
 .floor-tabs button[aria-selected='true'] * {
-  color: #1c1c1c;
+  color: var(--bg);
 }
 
 @media (max-width: 47.99rem) {
@@ -2439,4 +2420,119 @@ summary:focus-visible {
 .panel--mask .pins li span:first-child,
 .tenets .mono {
   color: var(--ink-3);
+}
+
+/* ================================================================
+   White and orange: 3D scenes and the layouts that hold them.
+   ================================================================ */
+
+.display em,
+.link:hover,
+.ftr a:hover,
+.on-dark .link:hover {
+  color: var(--copper);
+}
+
+.hero-index .mono,
+.proc-list > li[data-on='true'] .mono {
+  color: var(--copper-ink);
+}
+
+.proc-list > li {
+  color: var(--ink-3);
+}
+
+.proc-list > li[data-on='true'] {
+  color: var(--text);
+}
+
+.panel,
+.panel--mask,
+.cert,
+.note,
+.chip {
+  box-shadow: 0 1px 2px rgb(21 23 26 / 0.04), 0 12px 32px -18px rgb(21 23 26 / 0.18);
+}
+
+/* The scene box has a fixed shape, so nothing moves when WebGL starts. */
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 5 / 4;
+  margin-block: 1.25rem 0.5rem;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(60% 55% at 50% 58%, rgb(255 77 0 / 0.1), transparent 70%),
+    linear-gradient(180deg, #fafafa, #f1f1f0);
+  overflow: hidden;
+  contain: layout paint;
+}
+
+.scene-canvas,
+.scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero-grid .hero-row,
+.hero-grid .phead-row {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 62rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: center;
+  }
+
+  .hero-grid > .display,
+  .hero-grid > .h1 {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .hero-grid > .scene {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    aspect-ratio: 1 / 1;
+    max-height: min(74vh, 40rem);
+    margin: 0;
+    justify-self: stretch;
+  }
+
+  .hero-grid > .hero-row,
+  .hero-grid > .phead-row {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    margin-top: 2rem;
+  }
+
+  .hero-grid > .display {
+    font-size: clamp(3rem, 5.4vw, 5.75rem);
+  }
+
+  .hero-grid > .h1 {
+    font-size: clamp(2.5rem, 4.4vw, 4.5rem);
+  }
+}
+
+@media (min-width: 62rem) {
+  .hero-grid > .display {
+    font-size: clamp(2.75rem, 4.5vw, 4.75rem);
+  }
 }
